@@ -9,13 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0B0B0F;
-    --surface:#16161D;
-    --surface-2:#1C1C25;
-    --text:#E8E6E1;
-    --muted:#8A8D94;
+    --bg:#1A1A1E;
+    --surface:#26262C;
+    --surface-2:#2E2E35;
+    --text:#EDEBE7;
+    --muted:#9C9CA3;
     --gold:#C9A876;
-    --line:#2A2A33;
+    --line:#3A3A42;
+    --coral:#FF6B5B;
+    --teal:#3DDC97;
+    --violet:#9B8CFF;
+    --pink:#FF6FA8;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -43,7 +47,7 @@
   /* ===== Nav ===== */
   nav{
     position:sticky; top:0; z-index:100;
-    background:rgba(11,11,15,0.85);
+    background:rgba(26,26,30,0.85);
     backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
   }
@@ -59,6 +63,10 @@
     transition:color .2s;
   }
   .nav-links a:hover, .nav-links a:focus-visible{color:var(--gold);}
+  .nav-links a:nth-child(1):hover{color:var(--gold);}
+  .nav-links a:nth-child(2):hover{color:var(--coral);}
+  .nav-links a:nth-child(3):hover{color:var(--teal);}
+  .nav-links a:nth-child(4):hover{color:var(--pink);}
 
   /* ===== Hero ===== */
   .hero{
@@ -73,8 +81,10 @@
   }
   .hero h1 em{
     font-style:italic;
-    color:var(--gold);
   }
+  .hero h1 em.c1{color:var(--gold);}
+  .hero h1 em.c2{color:var(--coral);}
+  .hero h1 em.c3{color:var(--teal);}
   .hero p.sub{
     margin-top:28px;
     max-width:560px;
@@ -114,6 +124,10 @@
     gap:28px;
   }
   .marquee-track span.gold{color:var(--gold);}
+  .marquee-track span.coral{color:var(--coral);}
+  .marquee-track span.teal{color:var(--teal);}
+  .marquee-track span.violet{color:var(--violet);}
+  .marquee-track span.pink{color:var(--pink);}
   .marquee-track .dot{color:var(--line);}
   @keyframes scroll{
     from{transform:translateX(0);}
@@ -141,6 +155,18 @@
   }
   .about-grid p{color:var(--muted); font-size:16px; margin-bottom:18px;}
   .about-grid p strong{color:var(--text);}
+  .about-photo{
+    width:100%;
+    aspect-ratio:4/5;
+    border-radius:4px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    margin-bottom:32px;
+  }
+  .about-photo img{
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(15%);
+  }
   .timeline{display:flex; flex-direction:column; gap:24px;}
   .timeline-item{
     border-left:2px solid var(--line);
@@ -153,6 +179,13 @@
     width:8px; height:8px; border-radius:50%;
     background:var(--gold);
   }
+  .timeline-item:nth-child(1)::before{background:var(--coral);}
+  .timeline-item:nth-child(1) .org{color:var(--coral);}
+  .timeline-item:nth-child(2)::before{background:var(--teal);}
+  .timeline-item:nth-child(2) .org{color:var(--teal);}
+  .timeline-item:nth-child(3)::before{background:var(--violet);}
+  .timeline-item:nth-child(3) .org{color:var(--violet);}
+  .timeline-item.background::before{background:var(--muted);}
   .timeline-item .role{font-weight:600; font-size:15px;}
   .timeline-item .org{color:var(--gold); font-size:14px; margin-top:2px;}
   .timeline-item .dates{
@@ -181,6 +214,11 @@
     font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--gold);
     margin-bottom:16px; display:block;
   }
+  .num.c-gold{color:var(--gold);}
+  .num.c-coral{color:var(--coral);}
+  .num.c-teal{color:var(--teal);}
+  .num.c-violet{color:var(--violet);}
+  .num.c-pink{color:var(--pink);}
   .service-card h3{font-size:20px; margin-bottom:10px; font-weight:500;}
   .service-card p{color:var(--muted); font-size:14px;}
   @media (max-width:760px){
@@ -232,6 +270,29 @@
   .project-link:hover{opacity:0.7;}
   .project-link::after{content:'→';}
 
+  /* ===== Project accent colors ===== */
+  .project.accent-coral .label, .project.accent-coral .meta-value{color:var(--coral);}
+  .project.accent-coral .project-link, .project.accent-coral .play-overlay{border-color:var(--coral); color:var(--coral);}
+  .project.accent-coral .video-thumb:hover .play-overlay{background:rgba(255,107,91,0.18);}
+
+  .project.accent-teal .label, .project.accent-teal .meta-value{color:var(--teal);}
+  .project.accent-teal .project-link, .project.accent-teal .play-overlay{border-color:var(--teal); color:var(--teal);}
+  .project.accent-teal .video-thumb:hover .play-overlay{background:rgba(61,220,151,0.18);}
+
+  .project.accent-violet .label, .project.accent-violet .meta-value{color:var(--violet);}
+  .project.accent-violet .project-link, .project.accent-violet .play-overlay{border-color:var(--violet); color:var(--violet);}
+  .project.accent-violet .video-thumb:hover .play-overlay{background:rgba(155,140,255,0.18);}
+
+  .project.accent-pink .label, .project.accent-pink .meta-value{color:var(--pink);}
+  .project.accent-pink .project-link, .project.accent-pink .play-overlay{border-color:var(--pink); color:var(--pink);}
+  .project.accent-pink .video-thumb:hover .play-overlay{background:rgba(255,111,168,0.18);}
+
+  .project.accent-gold .label, .project.accent-gold .meta-value{color:var(--gold);}
+  .project.accent-gold .project-link, .project.accent-gold .play-overlay{border-color:var(--gold); color:var(--gold);}
+  .project.accent-gold .video-thumb:hover .play-overlay{background:rgba(201,168,118,0.18);}
+
+  .meta-block .meta-value.text{color:var(--text) !important;}
+
   .project-media{
     border-radius:4px; overflow:hidden;
     border:1px solid var(--line);
@@ -260,6 +321,51 @@
     letter-spacing:0.1em; text-transform:uppercase;
   }
 
+  /* ===== Video thumbnail links ===== */
+  .project-media.video-thumb{
+    position:relative;
+    cursor:pointer;
+    text-decoration:none;
+    display:block;
+    overflow:hidden;
+  }
+  .project-media.video-thumb img{
+    width:100%; height:100%; object-fit:cover;
+    display:block;
+    transition:transform .4s ease, filter .4s ease;
+  }
+  .project-media.video-thumb:hover img{
+    transform:scale(1.04);
+    filter:brightness(0.75);
+  }
+  .project-media.video-thumb .play-overlay{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:64px; height:64px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+    background:rgba(26,26,30,0.45);
+    backdrop-filter:blur(2px);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .project-media.video-thumb:hover .play-overlay{
+    transform:translate(-50%,-50%) scale(1.1);
+    background:rgba(201,168,118,0.18);
+  }
+  .project-media.video-thumb .play-overlay svg{width:22px; height:22px;}
+  .project-media.video-thumb .thumb-tag{
+    position:absolute; bottom:16px; left:16px;
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--text);
+    background:rgba(26,26,30,0.55);
+    padding:6px 12px;
+    border-radius:2px;
+    border:1px solid var(--line);
+  }
+
   .gallery-grid{
     display:grid; grid-template-columns:1fr 1fr; gap:12px;
   }
@@ -276,16 +382,86 @@
     .gallery-grid{grid-template-columns:1fr 1fr;}
   }
 
-  /* ===== Placeholder sections (calendar/script) ===== */
-  .placeholder-card{
-    border:1px dashed var(--line);
-    border-radius:4px;
-    padding:48px;
-    text-align:center;
-    color:var(--muted);
+  /* ===== Brands worked with ===== */
+  #brands{border-bottom:1px solid var(--line);}
+  .brands-grid{
+    display:grid; grid-template-columns:repeat(7, 1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
   }
-  .placeholder-card .label{margin-bottom:12px; display:block;}
-  .placeholder-card p{font-size:14px; max-width:440px; margin:0 auto;}
+  .brand-cell{
+    background:var(--surface);
+    aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    transition:background .2s;
+  }
+  .brand-cell:hover{background:var(--surface-2);}
+  .brand-cell img{
+    max-width:100%; max-height:100%;
+    object-fit:contain;
+    border-radius:4px;
+  }
+  @media (max-width:860px){
+    .brands-grid{grid-template-columns:repeat(4, 1fr);}
+  }
+  @media (max-width:520px){
+    .brands-grid{grid-template-columns:repeat(3, 1fr);}
+  }
+
+  /* ===== Calendar mockup ===== */
+  .calendar-card{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:24px;
+  }
+  .calendar-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:20px; flex-wrap:wrap; gap:8px;
+  }
+  .calendar-head .cal-title{font-size:16px; font-weight:600; color:var(--text); margin-top:4px;}
+  .calendar-legend{display:flex; gap:16px; font-size:12px; color:var(--muted);}
+  .calendar-legend .dot{
+    width:8px; height:8px; border-radius:2px; display:inline-block;
+    margin-right:5px; vertical-align:-1px;
+  }
+  .cal-grid-days{
+    display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-bottom:4px;
+  }
+  .cal-grid-days div{
+    font-size:11px; color:var(--muted); text-align:center; padding:4px 0;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .cal-grid{
+    display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px;
+  }
+  .cal-cell{
+    background:var(--surface); border-radius:6px; padding:8px;
+    min-height:92px; border-left:2px solid var(--line);
+  }
+  .cal-cell.has-content{border-left-color:var(--gold);}
+  .cal-cell.has-content.blue{border-left-color:var(--violet);}
+  .cal-cell.has-content.green{border-left-color:var(--teal);}
+  .cal-cell .cal-date{font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin:0;}
+  .cal-cell .cal-title-sm{font-size:12px; color:var(--text); margin:6px 0 0; line-height:1.35;}
+  .cal-cell .cal-sub{font-size:10px; color:var(--muted); margin:4px 0 0;}
+  .calendar-footer{
+    display:flex; gap:32px; margin-top:24px; padding-top:18px;
+    border-top:1px solid var(--line); flex-wrap:wrap;
+  }
+  .calendar-footer .meta-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:6px;
+  }
+  .calendar-footer .meta-value{font-size:14px; color:var(--text);}
+  @media (max-width:760px){
+    .cal-grid, .cal-grid-days{grid-template-columns:repeat(7,minmax(28px,1fr)); gap:4px;}
+    .cal-cell{min-height:60px; padding:4px;}
+    .cal-cell .cal-title-sm, .cal-cell .cal-sub{display:none;}
+    .calendar-legend{display:none;}
+  }
 
   /* ===== Footer / Contact ===== */
   #contact{
@@ -314,6 +490,20 @@
     font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
     border-top:1px solid var(--line);
   }
+
+  /* ===== Scroll reveal ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
 </style>
 </head>
 <body>
@@ -333,7 +523,7 @@
 <header class="hero">
   <div class="wrap">
     <span class="label">Cairo, Egypt — Content Strategist</span>
-    <h1>Stories that get <em>watched</em>, calendars that get <em>used</em>, brands that get <em>remembered</em>.</h1>
+    <h1>Stories that get <em class="c1">watched</em>, calendars that get <em class="c2">used</em>, brands that get <em class="c3">remembered</em>.</h1>
     <p class="sub">I plan, write, and produce short-form content and campaigns for brands across Egypt and Saudi Arabia — from the first idea to the final cut.</p>
     <div class="hero-meta">
       <div>Total reach<strong>8M+ views</strong></div>
@@ -346,28 +536,31 @@
 <div class="marquee">
   <div class="marquee-track">
     <span><span class="gold">CONTENT CALENDARS</span><span class="dot">·</span></span>
-    <span>SOCIAL MEDIA MANAGEMENT<span class="dot">·</span></span>
-    <span><span class="gold">SCRIPT WRITING</span><span class="dot">·</span></span>
-    <span>REELS & SHORT-FORM VIDEO<span class="dot">·</span></span>
-    <span><span class="gold">CAMPAIGN STRATEGY</span><span class="dot">·</span></span>
+    <span><span class="coral">SOCIAL MEDIA MANAGEMENT</span><span class="dot">·</span></span>
+    <span><span class="teal">SCRIPT WRITING</span><span class="dot">·</span></span>
+    <span><span class="violet">REELS & SHORT-FORM VIDEO</span><span class="dot">·</span></span>
+    <span><span class="pink">CAMPAIGN STRATEGY</span><span class="dot">·</span></span>
     <span>CAIRO — KSA — REMOTE<span class="dot">·</span></span>
     <span><span class="gold">CONTENT CALENDARS</span><span class="dot">·</span></span>
-    <span>SOCIAL MEDIA MANAGEMENT<span class="dot">·</span></span>
-    <span><span class="gold">SCRIPT WRITING</span><span class="dot">·</span></span>
-    <span>REELS & SHORT-FORM VIDEO<span class="dot">·</span></span>
-    <span><span class="gold">CAMPAIGN STRATEGY</span><span class="dot">·</span></span>
+    <span><span class="coral">SOCIAL MEDIA MANAGEMENT</span><span class="dot">·</span></span>
+    <span><span class="teal">SCRIPT WRITING</span><span class="dot">·</span></span>
+    <span><span class="violet">REELS & SHORT-FORM VIDEO</span><span class="dot">·</span></span>
+    <span><span class="pink">CAMPAIGN STRATEGY</span><span class="dot">·</span></span>
     <span>CAIRO — KSA — REMOTE<span class="dot">·</span></span>
   </div>
 </div>
 
 <section id="about" class="section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>About</h2>
-      <span class="label">01 / Background</span>
+      <span class="label" style="color:var(--gold);">01 / Background</span>
     </div>
     <div class="about-grid">
       <div>
+        <div class="about-photo" id="about-photo">
+          <img src="profile-photo.jpeg" alt="Hossam Saad" style="filter:none;">
+        </div>
         <p><strong>I'm Hossam — a Cairo-based content creator and strategist</strong> with hands-on experience across content strategy, content calendar planning, scriptwriting, copywriting, and short-form video production.</p>
         <p>My work has generated <strong>more than 8 million views</strong> across Instagram, TikTok, and Facebook for brands in e-commerce, smart home tech, travel, and construction — combining creative storytelling with a clear focus on engagement and growth.</p>
         <p>Before moving fully into content, I spent over two years in client-facing roles handling customer relations and B2B operations — experience that shapes how I think about audiences, tone, and what actually makes people respond.</p>
@@ -400,38 +593,38 @@
 
 <section id="services" class="section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>What I do</h2>
-      <span class="label">02 / Services</span>
+      <span class="label" style="color:var(--coral);">02 / Services</span>
     </div>
     <div class="services-grid">
       <div class="service-card">
-        <span class="num">01</span>
+        <span class="num c-gold">01</span>
         <h3>Content Calendars</h3>
         <p>Monthly content planning aligned with business goals — posting schedules, themes, and campaign timing across platforms.</p>
       </div>
       <div class="service-card">
-        <span class="num">02</span>
+        <span class="num c-coral">02</span>
         <h3>Social Media Management</h3>
         <p>End-to-end execution across Instagram, TikTok, and Facebook — from concept to publish, coordinated with designers and editors.</p>
       </div>
       <div class="service-card">
-        <span class="num">03</span>
+        <span class="num c-teal">03</span>
         <h3>Script & Copywriting</h3>
         <p>Scripts, captions, ad copy, and voice-overs written to match brand tone and stop the scroll.</p>
       </div>
       <div class="service-card">
-        <span class="num">04</span>
+        <span class="num c-violet">04</span>
         <h3>Reels Production</h3>
         <p>Idea, shot list, filming direction, and editing for short-form video built for reach.</p>
       </div>
       <div class="service-card">
-        <span class="num">05</span>
+        <span class="num c-pink">05</span>
         <h3>Campaign Strategy</h3>
         <p>Full campaign concepts — from launch announcements to product-led storytelling — across multiple posts and formats.</p>
       </div>
       <div class="service-card">
-        <span class="num">06</span>
+        <span class="num c-gold">06</span>
         <h3>Performance Analytics</h3>
         <p>Tracking what works and adjusting content strategy based on real audience data and KPIs.</p>
       </div>
@@ -441,13 +634,13 @@
 
 <section id="work" class="section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>Selected Work</h2>
-      <span class="label">03 / Projects</span>
+      <span class="label" style="color:var(--violet);">03 / Projects</span>
     </div>
 
     <!-- Black Mint -->
-    <div class="project">
+    <div class="project reveal accent-coral">
       <div class="project-info">
         <span class="label">Reel · Awareness</span>
         <h3>Black Mint</h3>
@@ -468,16 +661,17 @@
         </div>
         <a class="project-link" href="https://www.instagram.com/reel/DUghdEsDGWJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <div class="project-media video-placeholder">
-        <div class="play-icon">
+      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DUghdEsDGWJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
+        <img src="blackmint-thumb.jpeg" alt="Black Mint reel thumbnail">
+        <span class="play-overlay">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <div class="pm-label">Reel · Black Mint</div>
-      </div>
+        </span>
+        <span class="thumb-tag">Black Mint</span>
+      </a>
     </div>
 
     <!-- Travola -->
-    <div class="project reverse">
+    <div class="project reverse reveal accent-teal">
       <div class="project-info">
         <span class="label">Reel · Travel</span>
         <h3>Travola</h3>
@@ -494,16 +688,17 @@
         </div>
         <a class="project-link" href="https://www.instagram.com/reel/DSdXjs8DtBC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <div class="project-media video-placeholder">
-        <div class="play-icon">
+      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DSdXjs8DtBC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
+        <img src="travola-thumb.jpeg" alt="Travola reel thumbnail">
+        <span class="play-overlay">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <div class="pm-label">Reel · Travola</div>
-      </div>
+        </span>
+        <span class="thumb-tag">Travola</span>
+      </a>
     </div>
 
     <!-- Smarvio -->
-    <div class="project">
+    <div class="project reveal accent-violet">
       <div class="project-info">
         <span class="label">Campaign · Smart Home (KSA)</span>
         <h3>Smarvio</h3>
@@ -535,7 +730,7 @@
     </div>
 
     <!-- FixTech -->
-    <div class="project reverse">
+    <div class="project reverse reveal accent-pink">
       <div class="project-info">
         <span class="label">Reel · Awareness Campaign</span>
         <h3>FixTech</h3>
@@ -552,16 +747,17 @@
         </div>
         <a class="project-link" href="https://www.instagram.com/reel/DTqoZJFE7ie/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <div class="project-media video-placeholder">
-        <div class="play-icon">
+      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DTqoZJFE7ie/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
+        <img src="fixtech-thumb.png" alt="FixTech reel thumbnail">
+        <span class="play-overlay">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <div class="pm-label">Reel · FixTech</div>
-      </div>
+        </span>
+        <span class="thumb-tag">FixTech</span>
+      </a>
     </div>
 
     <!-- Bright't -->
-    <div class="project">
+    <div class="project reveal accent-gold">
       <div class="project-info">
         <span class="label">Reel · Brand Launch</span>
         <h3>Bright't</h3>
@@ -578,16 +774,17 @@
         </div>
         <a class="project-link" href="https://www.instagram.com/reel/DRuuLgXiqIY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <div class="project-media video-placeholder">
-        <div class="play-icon">
+      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DRuuLgXiqIY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
+        <img src="brightt-thumb.jpeg" alt="Bright't reel thumbnail">
+        <span class="play-overlay">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <div class="pm-label">Reel · Bright't</div>
-      </div>
+        </span>
+        <span class="thumb-tag">Bright't</span>
+      </a>
     </div>
 
     <!-- Prime Build -->
-    <div class="project reverse">
+    <div class="project reverse reveal accent-coral">
       <div class="project-info">
         <span class="label">Video · Construction</span>
         <h3>Prime Build for Construction</h3>
@@ -604,34 +801,137 @@
         </div>
         <a class="project-link" href="https://drive.google.com/file/d/1ccI7O7u3rUmEccCfLEVfXFWEqHrG3YfM/view?usp=drive_link" target="_blank" rel="noopener">View the video</a>
       </div>
-      <div class="project-media video-placeholder">
-        <div class="play-icon">
+      <a class="project-media video-thumb" href="https://drive.google.com/file/d/1ccI7O7u3rUmEccCfLEVfXFWEqHrG3YfM/view?usp=drive_link" target="_blank" rel="noopener">
+        <img src="primebuild-thumb.jpeg" alt="Prime Build video thumbnail">
+        <span class="play-overlay">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <div class="pm-label">Video · Prime Build</div>
-      </div>
+        </span>
+        <span class="thumb-tag">Prime Build</span>
+      </a>
     </div>
 
   </div>
 </section>
 
+<section id="brands" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Brands I've worked with</h2>
+      <span class="label" style="color:var(--coral);">04 / Brands</span>
+    </div>
+    <div class="brands-grid reveal">
+      <div class="brand-cell"><img src="logos/voltx.jpg" alt="VoltX Tuning & Performance"></div>
+      <div class="brand-cell"><img src="logos/postres-flamenco.jpg" alt="Postres Flamenco"></div>
+      <div class="brand-cell"><img src="logos/flamenco-hotels.jpg" alt="Flamenco Hotels & Resorts"></div>
+      <div class="brand-cell"><img src="logos/logo-m.jpg" alt="Brand logo"></div>
+      <div class="brand-cell"><img src="logos/hala-clinic.jpg" alt="Hala Doctor Clinic"></div>
+      <div class="brand-cell"><img src="logos/logo-p.jpg" alt="Brand logo"></div>
+      <div class="brand-cell"><img src="logos/fixngo.jpg" alt="Fix N Go"></div>
+      <div class="brand-cell"><img src="logos/primebuild.jpg" alt="Prime Build"></div>
+      <div class="brand-cell"><img src="logos/smarvio.jpg" alt="Smarvio"></div>
+      <div class="brand-cell"><img src="logos/yourdent.jpg" alt="Your Dent Clinic"></div>
+      <div class="brand-cell"><img src="logos/travola.jpg" alt="Travola"></div>
+      <div class="brand-cell"><img src="logos/pixel-green.jpg" alt="Brand logo"></div>
+      <div class="brand-cell"><img src="logos/slash-purple.jpg" alt="Brand logo"></div>
+      <div class="brand-cell"><img src="logos/shoe-icon.jpg" alt="Brand logo"></div>
+    </div>
+  </div>
+</section>
+
 <section id="calendar" class="section">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>Content Calendars</h2>
-      <span class="label">04 / Planning</span>
+      <span class="label" style="color:var(--teal);">05 / Planning</span>
     </div>
-    <div class="placeholder-card">
-      <span class="label">Coming soon</span>
-      <p>A sample monthly content calendar will go here — showing how I plan posting schedules, themes, and campaign timing across platforms.</p>
+    <p style="color:var(--muted); max-width:560px; margin-bottom:32px; font-size:15px;">
+      A sample monthly calendar showing how I plan posting cadence, formats, and themes across platforms — built around brand goals, not just filling slots.
+    </p>
+    <div class="calendar-card">
+      <div class="calendar-head">
+        <div>
+          <span class="label">Sample · March</span>
+          <p class="cal-title">Glow & Co. — Content Calendar</p>
+        </div>
+        <div class="calendar-legend">
+          <span><span class="dot" style="background:var(--gold);"></span>Reel</span>
+          <span><span class="dot" style="background:var(--violet);"></span>Carousel</span>
+          <span><span class="dot" style="background:var(--teal);"></span>Story</span>
+        </div>
+      </div>
+
+      <div class="cal-grid-days">
+        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+      </div>
+
+      <div class="cal-grid">
+        <div class="cal-cell has-content">
+          <p class="cal-date">03</p>
+          <p class="cal-title-sm">Product reveal reel</p>
+          <p class="cal-sub">Hook + ingredients shot</p>
+        </div>
+        <div class="cal-cell"><p class="cal-date">04</p></div>
+        <div class="cal-cell has-content blue">
+          <p class="cal-date">05</p>
+          <p class="cal-title-sm">Before/after carousel</p>
+          <p class="cal-sub">UGC-style results</p>
+        </div>
+        <div class="cal-cell"><p class="cal-date">06</p></div>
+        <div class="cal-cell has-content">
+          <p class="cal-date">07</p>
+          <p class="cal-title-sm">Tutorial reel</p>
+          <p class="cal-sub">3-step routine, voiceover</p>
+        </div>
+        <div class="cal-cell has-content green">
+          <p class="cal-date">08</p>
+          <p class="cal-title-sm">Weekend poll</p>
+          <p class="cal-sub">Story engagement</p>
+        </div>
+        <div class="cal-cell"><p class="cal-date">09</p></div>
+
+        <div class="cal-cell"><p class="cal-date">10</p></div>
+        <div class="cal-cell has-content">
+          <p class="cal-date">11</p>
+          <p class="cal-title-sm">Trend audio reel</p>
+          <p class="cal-sub">Brand spin on trend</p>
+        </div>
+        <div class="cal-cell has-content blue">
+          <p class="cal-date">12</p>
+          <p class="cal-title-sm">Educational carousel</p>
+          <p class="cal-sub">Myth vs fact</p>
+        </div>
+        <div class="cal-cell"><p class="cal-date">13</p></div>
+        <div class="cal-cell has-content">
+          <p class="cal-date">14</p>
+          <p class="cal-title-sm">Customer story reel</p>
+          <p class="cal-sub">Testimonial + product</p>
+        </div>
+        <div class="cal-cell has-content green">
+          <p class="cal-date">15</p>
+          <p class="cal-title-sm">Q&amp;A story</p>
+          <p class="cal-sub">Community questions</p>
+        </div>
+        <div class="cal-cell"><p class="cal-date">16</p></div>
+      </div>
+
+      <div class="calendar-footer">
+        <div>
+          <p class="meta-label">Posting cadence</p>
+          <p class="meta-value">3 reels + 2 carousels + 2 stories / week</p>
+        </div>
+        <div>
+          <p class="meta-label">Theme focus</p>
+          <p class="meta-value">Education, social proof, trend participation</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <span class="label">05 / Get in touch</span>
-    <h2>Have a project, campaign, or content calendar to plan? Let's talk.</h2>
+    <span class="label" style="color:var(--pink);">06 / Get in touch</span>
+    <h2>Have a project, campaign, or content calendar to plan? <em style="font-style:italic; color:var(--pink);">Let's talk.</em></h2>
     <div class="contact-grid">
       <div class="contact-item">
         <div class="meta-label">Email</div>
@@ -656,6 +956,19 @@
 <footer>
   © 2026 Hossam Saad — Content Strategist & Creator
 </footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
