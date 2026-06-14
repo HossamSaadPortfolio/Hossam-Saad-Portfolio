@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hossam Saad — Content Strategist & Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B0F;
+    --surface:#16161D;
+    --surface-2:#1C1C25;
+    --text:#E8E6E1;
+    --muted:#8A8D94;
+    --gold:#C9A876;
+    --line:#2A2A33;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+
+  /* ===== Utility ===== */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;}
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,11,15,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    height:72px;
+  }
+  .nav-name{font-family:'Fraunces',serif;font-size:20px;font-weight:600;}
+  .nav-links{display:flex; gap:32px;}
+  .nav-links a{
+    color:var(--muted); text-decoration:none; font-size:14px;
+    font-family:'JetBrains Mono',monospace; letter-spacing:0.05em;
+    transition:color .2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--gold);}
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:120px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .label{margin-bottom:24px; display:block;}
+  .hero h1{
+    font-size:clamp(40px, 7vw, 78px);
+    line-height:1.05;
+    max-width:880px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  .hero p.sub{
+    margin-top:28px;
+    max-width:560px;
+    color:var(--muted);
+    font-size:18px;
+  }
+  .hero-meta{
+    margin-top:48px;
+    display:flex; gap:40px; flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted);}
+  .hero-meta strong{
+    display:block; color:var(--text); font-size:15px; margin-top:4px;
+  }
+
+  /* ===== Marquee / signature strip ===== */
+  .marquee{
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:18px 0;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll 32s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:0 28px;
+    display:inline-flex;
+    align-items:center;
+    gap:28px;
+  }
+  .marquee-track span.gold{color:var(--gold);}
+  .marquee-track .dot{color:var(--line);}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+  }
+
+  /* ===== Section heading pattern ===== */
+  .section{padding:88px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:56px; flex-wrap:wrap; gap:16px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+  }
+  .section-head h2{font-size:clamp(28px,4vw,40px);}
+  .section-head .label{margin:0;}
+
+  /* ===== About ===== */
+  #about{border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:64px;
+  }
+  .about-grid p{color:var(--muted); font-size:16px; margin-bottom:18px;}
+  .about-grid p strong{color:var(--text);}
+  .timeline{display:flex; flex-direction:column; gap:24px;}
+  .timeline-item{
+    border-left:2px solid var(--line);
+    padding-left:20px;
+    position:relative;
+  }
+  .timeline-item::before{
+    content:'';
+    position:absolute; left:-5px; top:4px;
+    width:8px; height:8px; border-radius:50%;
+    background:var(--gold);
+  }
+  .timeline-item .role{font-weight:600; font-size:15px;}
+  .timeline-item .org{color:var(--gold); font-size:14px; margin-top:2px;}
+  .timeline-item .dates{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    margin-top:4px;
+  }
+  .timeline-item.background{opacity:0.6;}
+  .timeline-item.background .dates::after{content:" · client-facing background";}
+
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr; gap:40px;}
+  }
+
+  /* ===== Services ===== */
+  #services{border-bottom:1px solid var(--line); background:var(--surface);}
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--surface);
+    padding:32px;
+  }
+  .service-card .num{
+    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--gold);
+    margin-bottom:16px; display:block;
+  }
+  .service-card h3{font-size:20px; margin-bottom:10px; font-weight:500;}
+  .service-card p{color:var(--muted); font-size:14px;}
+  @media (max-width:760px){
+    .services-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== Work / Projects ===== */
+  .project{
+    display:grid; grid-template-columns:1fr 1fr; gap:56px;
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .project:last-child{border-bottom:none; padding-bottom:0;}
+  .project.reverse .project-media{order:2;}
+  .project.reverse .project-info{order:1;}
+
+  .project-info .label{margin-bottom:14px; display:block;}
+  .project-info h3{font-size:clamp(26px,3.5vw,36px); margin-bottom:16px;}
+  .project-info .role-line{
+    color:var(--muted); font-size:15px; margin-bottom:20px;
+  }
+  .project-info .role-line strong{color:var(--text); font-weight:500;}
+
+  .meta-row{
+    display:flex; gap:32px; margin-top:28px; flex-wrap:wrap;
+  }
+  .meta-block .meta-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:6px;
+  }
+  .meta-block .meta-value{
+    font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--gold);
+  }
+  .meta-block .meta-value.text{
+    font-family:'Inter',sans-serif; font-size:15px; font-weight:500; color:var(--text);
+  }
+
+  .project-link{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:28px;
+    font-family:'JetBrains Mono',monospace; font-size:13px;
+    color:var(--text); text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:4px;
+    transition:opacity .2s;
+  }
+  .project-link:hover{opacity:0.7;}
+  .project-link::after{content:'→';}
+
+  .project-media{
+    border-radius:4px; overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--surface);
+    aspect-ratio:4/5;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .project-media.video-placeholder{
+    aspect-ratio:9/16;
+    max-width:320px;
+    margin:0 auto;
+    background:linear-gradient(160deg, var(--surface-2), var(--surface));
+  }
+  .project-media.video-placeholder .play-icon{
+    width:64px; height:64px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+  }
+  .project-media.video-placeholder .play-icon svg{width:22px; height:22px;}
+  .project-media.video-placeholder .pm-label{
+    position:absolute; bottom:24px; left:0; right:0; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    letter-spacing:0.1em; text-transform:uppercase;
+  }
+
+  .gallery-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  }
+  .gallery-grid img{
+    border-radius:4px; border:1px solid var(--line);
+  }
+
+  @media (max-width:860px){
+    .project, .project.reverse{
+      grid-template-columns:1fr; gap:32px;
+    }
+    .project.reverse .project-media{order:1;}
+    .project.reverse .project-info{order:2;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  /* ===== Placeholder sections (calendar/script) ===== */
+  .placeholder-card{
+    border:1px dashed var(--line);
+    border-radius:4px;
+    padding:48px;
+    text-align:center;
+    color:var(--muted);
+  }
+  .placeholder-card .label{margin-bottom:12px; display:block;}
+  .placeholder-card p{font-size:14px; max-width:440px; margin:0 auto;}
+
+  /* ===== Footer / Contact ===== */
+  #contact{
+    background:var(--surface);
+    border-top:1px solid var(--line);
+  }
+  #contact .wrap{padding:88px 32px;}
+  #contact h2{font-size:clamp(32px,6vw,56px); max-width:680px; margin-bottom:40px;}
+  .contact-grid{
+    display:flex; gap:48px; flex-wrap:wrap;
+    margin-top:48px;
+    border-top:1px solid var(--line);
+    padding-top:32px;
+  }
+  .contact-item .meta-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:8px;
+  }
+  .contact-item a, .contact-item span{
+    font-size:18px; color:var(--text); text-decoration:none;
+  }
+  .contact-item a:hover{color:var(--gold);}
+  footer{
+    text-align:center; padding:32px 0;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Hossam Saad</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="label">Cairo, Egypt — Content Strategist</span>
+    <h1>Stories that get <em>watched</em>, calendars that get <em>used</em>, brands that get <em>remembered</em>.</h1>
+    <p class="sub">I plan, write, and produce short-form content and campaigns for brands across Egypt and Saudi Arabia — from the first idea to the final cut.</p>
+    <div class="hero-meta">
+      <div>Total reach<strong>8M+ views</strong></div>
+      <div>Specialties<strong>Scripting · Shotlisting · Editing</strong></div>
+      <div>Currently<strong>Senior Content Creator @ Jan Agency</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span><span class="gold">CONTENT CALENDARS</span><span class="dot">·</span></span>
+    <span>SOCIAL MEDIA MANAGEMENT<span class="dot">·</span></span>
+    <span><span class="gold">SCRIPT WRITING</span><span class="dot">·</span></span>
+    <span>REELS & SHORT-FORM VIDEO<span class="dot">·</span></span>
+    <span><span class="gold">CAMPAIGN STRATEGY</span><span class="dot">·</span></span>
+    <span>CAIRO — KSA — REMOTE<span class="dot">·</span></span>
+    <span><span class="gold">CONTENT CALENDARS</span><span class="dot">·</span></span>
+    <span>SOCIAL MEDIA MANAGEMENT<span class="dot">·</span></span>
+    <span><span class="gold">SCRIPT WRITING</span><span class="dot">·</span></span>
+    <span>REELS & SHORT-FORM VIDEO<span class="dot">·</span></span>
+    <span><span class="gold">CAMPAIGN STRATEGY</span><span class="dot">·</span></span>
+    <span>CAIRO — KSA — REMOTE<span class="dot">·</span></span>
+  </div>
+</div>
+
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About</h2>
+      <span class="label">01 / Background</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p><strong>I'm Hossam — a Cairo-based content creator and strategist</strong> with hands-on experience across content strategy, content calendar planning, scriptwriting, copywriting, and short-form video production.</p>
+        <p>My work has generated <strong>more than 8 million views</strong> across Instagram, TikTok, and Facebook for brands in e-commerce, smart home tech, travel, and construction — combining creative storytelling with a clear focus on engagement and growth.</p>
+        <p>Before moving fully into content, I spent over two years in client-facing roles handling customer relations and B2B operations — experience that shapes how I think about audiences, tone, and what actually makes people respond.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="role">Senior Content Creator</div>
+          <div class="org">Jan Agency</div>
+          <div class="dates">Feb 2026 — Present</div>
+        </div>
+        <div class="timeline-item">
+          <div class="role">Content Creator</div>
+          <div class="org">FixTech & BlackMint</div>
+          <div class="dates">Dec 2025 — Present</div>
+        </div>
+        <div class="timeline-item">
+          <div class="role">Content Creator</div>
+          <div class="org">Comma (E-Commerce)</div>
+          <div class="dates">Dec 2024 — Dec 2025</div>
+        </div>
+        <div class="timeline-item background">
+          <div class="role">Customer Relations & B2B Roles</div>
+          <div class="org">Concentrix · Teleperformance</div>
+          <div class="dates">2022 — 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I do</h2>
+      <span class="label">02 / Services</span>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="num">01</span>
+        <h3>Content Calendars</h3>
+        <p>Monthly content planning aligned with business goals — posting schedules, themes, and campaign timing across platforms.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">02</span>
+        <h3>Social Media Management</h3>
+        <p>End-to-end execution across Instagram, TikTok, and Facebook — from concept to publish, coordinated with designers and editors.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">03</span>
+        <h3>Script & Copywriting</h3>
+        <p>Scripts, captions, ad copy, and voice-overs written to match brand tone and stop the scroll.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">04</span>
+        <h3>Reels Production</h3>
+        <p>Idea, shot list, filming direction, and editing for short-form video built for reach.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">05</span>
+        <h3>Campaign Strategy</h3>
+        <p>Full campaign concepts — from launch announcements to product-led storytelling — across multiple posts and formats.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">06</span>
+        <h3>Performance Analytics</h3>
+        <p>Tracking what works and adjusting content strategy based on real audience data and KPIs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <span class="label">03 / Projects</span>
+    </div>
+
+    <!-- Black Mint -->
+    <div class="project">
+      <div class="project-info">
+        <span class="label">Reel · Awareness</span>
+        <h3>Black Mint</h3>
+        <p class="role-line">Role: <strong>Scripting + Media Production</strong></p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Platforms</div>
+            <div class="meta-value text">Instagram · TikTok</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Views</div>
+            <div class="meta-value">2M+</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Followers Gained</div>
+            <div class="meta-value">+800</div>
+          </div>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/reel/DUghdEsDGWJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
+      </div>
+      <div class="project-media video-placeholder">
+        <div class="play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="pm-label">Reel · Black Mint</div>
+      </div>
+    </div>
+
+    <!-- Travola -->
+    <div class="project reverse">
+      <div class="project-info">
+        <span class="label">Reel · Travel</span>
+        <h3>Travola</h3>
+        <p class="role-line">Role: <strong>Idea + Shot List + Editing</strong></p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Platforms</div>
+            <div class="meta-value text">Instagram · Facebook</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Views</div>
+            <div class="meta-value">170K+</div>
+          </div>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/reel/DSdXjs8DtBC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
+      </div>
+      <div class="project-media video-placeholder">
+        <div class="play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="pm-label">Reel · Travola</div>
+      </div>
+    </div>
+
+    <!-- Smarvio -->
+    <div class="project">
+      <div class="project-info">
+        <span class="label">Campaign · Smart Home (KSA)</span>
+        <h3>Smarvio</h3>
+        <p class="role-line">Role: <strong>Idea + Copywriting</strong> — full campaign across 4 posts + 1 reel</p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Platforms</div>
+            <div class="meta-value text">Instagram · Facebook</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Format</div>
+            <div class="meta-value text">4-post campaign + reel</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Focus</div>
+            <div class="meta-value text">Smart home, premium positioning</div>
+          </div>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/reel/DZfzWxMjddt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the campaign reel</a>
+      </div>
+      <div class="project-media">
+        <div class="gallery-grid">
+          <img src="smarvio-1.png" alt="Smarvio campaign post — Smart Lock, luxury door visual">
+          <img src="smarvio-2.png" alt="Smarvio campaign post — Smart Entrance, automated gate">
+          <img src="smarvio-3.png" alt="Smarvio campaign post — Face ID home recognition">
+          <img src="smarvio-4.png" alt="Smarvio campaign post — Smart home app control">
+        </div>
+      </div>
+    </div>
+
+    <!-- FixTech -->
+    <div class="project reverse">
+      <div class="project-info">
+        <span class="label">Reel · Awareness Campaign</span>
+        <h3>FixTech</h3>
+        <p class="role-line">Role: <strong>Scripting + Media Production</strong></p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Platforms</div>
+            <div class="meta-value text">Facebook · Instagram · TikTok</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Views</div>
+            <div class="meta-value">2M+</div>
+          </div>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/reel/DTqoZJFE7ie/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
+      </div>
+      <div class="project-media video-placeholder">
+        <div class="play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="pm-label">Reel · FixTech</div>
+      </div>
+    </div>
+
+    <!-- Bright't -->
+    <div class="project">
+      <div class="project-info">
+        <span class="label">Reel · Brand Launch</span>
+        <h3>Bright't</h3>
+        <p class="role-line">Role: <strong>Idea + Shot List + Editing</strong></p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Platform</div>
+            <div class="meta-value text">Instagram</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Context</div>
+            <div class="meta-value text">Part of brand launch campaign</div>
+          </div>
+        </div>
+        <a class="project-link" href="https://www.instagram.com/reel/DRuuLgXiqIY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
+      </div>
+      <div class="project-media video-placeholder">
+        <div class="play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="pm-label">Reel · Bright't</div>
+      </div>
+    </div>
+
+    <!-- Prime Build -->
+    <div class="project reverse">
+      <div class="project-info">
+        <span class="label">Video · Construction</span>
+        <h3>Prime Build for Construction</h3>
+        <p class="role-line">Role: <strong>Scripting</strong></p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Format</div>
+            <div class="meta-value text">Branded short video</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Title</div>
+            <div class="meta-value text">"Beit El Watan"</div>
+          </div>
+        </div>
+        <a class="project-link" href="https://drive.google.com/file/d/1ccI7O7u3rUmEccCfLEVfXFWEqHrG3YfM/view?usp=drive_link" target="_blank" rel="noopener">View the video</a>
+      </div>
+      <div class="project-media video-placeholder">
+        <div class="play-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="pm-label">Video · Prime Build</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="calendar" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Content Calendars</h2>
+      <span class="label">04 / Planning</span>
+    </div>
+    <div class="placeholder-card">
+      <span class="label">Coming soon</span>
+      <p>A sample monthly content calendar will go here — showing how I plan posting schedules, themes, and campaign timing across platforms.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="label">05 / Get in touch</span>
+    <h2>Have a project, campaign, or content calendar to plan? Let's talk.</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="meta-label">Email</div>
+        <a href="mailto:hossaamsaaad2@gmail.com">hossaamsaaad2@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="meta-label">Phone</div>
+        <a href="tel:+201092595250">+20 109 259 5250</a>
+      </div>
+      <div class="contact-item">
+        <div class="meta-label">Location</div>
+        <span>Cairo, Egypt</span>
+      </div>
+      <div class="contact-item">
+        <div class="meta-label">Languages</div>
+        <span>Arabic (Native) · English (C1)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Hossam Saad — Content Strategist & Creator
+</footer>
+
+</body>
+</html>
