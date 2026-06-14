@@ -321,6 +321,21 @@
     letter-spacing:0.1em; text-transform:uppercase;
   }
 
+  /* ===== Embedded video previews ===== */
+  .project-media.video-embed{
+    aspect-ratio:9/16;
+    max-width:320px;
+    margin:0 auto;
+    background:var(--surface);
+    padding:0;
+  }
+  .project-media.video-embed video{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    border-radius:4px;
+  }
+
   /* ===== Video thumbnail links ===== */
   .project-media.video-thumb{
     position:relative;
@@ -642,28 +657,29 @@
     <!-- Black Mint -->
     <div class="project reveal accent-coral">
       <div class="project-info">
-        <span class="label">Reel · Awareness Campaign</span>
+        <span class="label">Reel · Awareness</span>
         <h3>Black Mint</h3>
         <p class="role-line">Role: <strong>Scripting + Media Production</strong></p>
         <div class="meta-row">
           <div class="meta-block">
             <div class="meta-label">Platforms</div>
-            <div class="meta-value text">Facebook · Instagram · TikTok</div>
+            <div class="meta-value text">Instagram · TikTok</div>
           </div>
           <div class="meta-block">
             <div class="meta-label">Views</div>
             <div class="meta-value">2M+</div>
           </div>
+          <div class="meta-block">
+            <div class="meta-label">Followers Gained</div>
+            <div class="meta-value">+800</div>
+          </div>
         </div>
-        <a class="project-link" href="https://www.instagram.com/reel/DTqoZJFE7ie/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DTqoZJFE7ie/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
-        <img src="fixtech-thumb.png" alt="Black Mint reel thumbnail">
-        <span class="play-overlay">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-        <span class="thumb-tag">Black Mint</span>
-      </a>
+      <div class="project-media video-embed">
+        <video controls playsinline preload="metadata">
+          <source src="videos/blackmint.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
 
     <!-- Travola -->
@@ -682,15 +698,12 @@
             <div class="meta-value">170K+</div>
           </div>
         </div>
-        <a class="project-link" href="https://www.instagram.com/reel/DSdXjs8DtBC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DSdXjs8DtBC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
-        <img src="travola-thumb.jpeg" alt="Travola reel thumbnail">
-        <span class="play-overlay">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-        <span class="thumb-tag">Travola</span>
-      </a>
+      <div class="project-media video-embed">
+        <video controls playsinline preload="metadata">
+          <source src="videos/travola.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
 
     <!-- Smarvio -->
@@ -713,7 +726,6 @@
             <div class="meta-value text">Smart home, premium positioning</div>
           </div>
         </div>
-        <a class="project-link" href="https://www.instagram.com/reel/DZfzWxMjddt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the campaign reel</a>
       </div>
       <div class="project-media">
         <div class="gallery-grid">
@@ -725,11 +737,48 @@
       </div>
     </div>
 
+    <div class="project reverse reveal accent-violet">
+      <div class="project-info">
+        <span class="label">Campaign · Reel</span>
+        <h3>Smarvio — Campaign reel</h3>
+        <p class="role-line">The accompanying campaign reel, part of the same smart-home launch.</p>
+      </div>
+      <div class="project-media video-embed">
+        <video controls playsinline preload="metadata">
+          <source src="videos/smarvio.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
     <!-- FixTech -->
     <div class="project reverse reveal accent-pink">
       <div class="project-info">
-        <span class="label">Reel · Brand Launch</span>
+        <span class="label">Reel · Awareness Campaign</span>
         <h3>FixTech</h3>
+        <p class="role-line">Role: <strong>Scripting + Media Production</strong></p>
+        <div class="meta-row">
+          <div class="meta-block">
+            <div class="meta-label">Platforms</div>
+            <div class="meta-value text">Facebook · Instagram · TikTok</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">Views</div>
+            <div class="meta-value">2M+</div>
+          </div>
+        </div>
+      </div>
+      <div class="project-media video-embed">
+        <video controls playsinline preload="metadata">
+          <source src="videos/fixtech.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <!-- Bright't -->
+    <div class="project reveal accent-gold">
+      <div class="project-info">
+        <span class="label">Reel · Brand Launch</span>
+        <h3>Bright't</h3>
         <p class="role-line">Role: <strong>Idea + Shot List + Editing</strong></p>
         <div class="meta-row">
           <div class="meta-block">
@@ -741,46 +790,13 @@
             <div class="meta-value text">Part of brand launch campaign</div>
           </div>
         </div>
-        <a class="project-link" href="https://www.instagram.com/reel/DRuuLgXiqIY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
       </div>
-      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DRuuLgXiqIY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
-        <img src="brightt-thumb.jpeg" alt="FixTech reel thumbnail">
-        <span class="play-overlay">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-        <span class="thumb-tag">FixTech</span>
-      </a>
+      <div class="project-media video-embed">
+        <video controls playsinline preload="metadata">
+          <source src="videos/brightt.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
-
-    <!-- Bright't -->
-    <div class="project reveal accent-gold">
-      <div class="project-info">
-        <span class="label">Reel · Awareness</span>
-        <h3>Bright't</h3>
-        <p class="role-line">Role: <strong>Scripting + Media Production</strong></p>
-        <div class="meta-row">
-          <div class="meta-block">
-            <div class="meta-label">Platforms</div>
-            <div class="meta-value text">Instagram · TikTok</div>
-          </div>
-          <div class="meta-block">
-            <div class="meta-label">Views</div>
-            <div class="meta-value">2M+</div>
-          </div>
-          <div class="meta-block">
-            <div class="meta-label">Followers Gained</div>
-            <div class="meta-value">+800</div>
-          </div>
-        </div>
-        <a class="project-link" href="https://www.instagram.com/reel/DUghdEsDGWJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">Watch the reel on Instagram</a>
-      </div>
-      <a class="project-media video-thumb" href="https://www.instagram.com/reel/DUghdEsDGWJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
-        <img src="blackmint-thumb.jpeg" alt="Bright't reel thumbnail">
-        <span class="play-overlay">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-        <span class="thumb-tag">Bright't</span>
-      </a>
     </div>
 
     <!-- Prime Build -->
@@ -799,15 +815,12 @@
             <div class="meta-value text">"Beit El Watan"</div>
           </div>
         </div>
-        <a class="project-link" href="https://drive.google.com/file/d/1ccI7O7u3rUmEccCfLEVfXFWEqHrG3YfM/view?usp=drive_link" target="_blank" rel="noopener">View the video</a>
       </div>
-      <a class="project-media video-thumb" href="https://drive.google.com/file/d/1ccI7O7u3rUmEccCfLEVfXFWEqHrG3YfM/view?usp=drive_link" target="_blank" rel="noopener">
-        <img src="primebuild-thumb.jpeg" alt="Prime Build video thumbnail">
-        <span class="play-overlay">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-        <span class="thumb-tag">Prime Build</span>
-      </a>
+      <div class="project-media video-embed">
+        <video controls playsinline preload="metadata">
+          <source src="videos/primebuild.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
 
   </div>
